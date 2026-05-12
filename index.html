@@ -1,152 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>王渵家政清洁服务科技有限公司 - 家政服务平台</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
-</head>
-<body class="bg-gray-50">
-  <div id="root"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>王渵家政清洁科技有限公司 - 专业家政清洁服务</title>
+    <meta name="description" content="王渵家政清洁科技有限公司提供专业日常保洁、深度清洁、家电清洗、开荒保洁、母婴护理等一站式家政服务。" />
+    <meta name="author" content="王渵家政清洁科技有限公司" />
 
-<script type="text/babel">
-const { useState } = React;
+    <meta property="og:title" content="王渵家政清洁科技有限公司 - 专业家政清洁服务" />
+    <meta property="og:description" content="专业家政清洁服务，让您的生活更美好" />
+    <meta property="og:type" content="website" />
 
-function Navbar({ setPage }) {
-  return (
-    <header className="bg-blue-900 text-white p-4 shadow-lg">
-      <div className="max-w-7xl mx-auto flex justify-between items-center">
-        <h1 className="text-2xl font-bold">王渵家政清洁服务科技有限公司</h1>
-        <nav className="space-x-4">
-          <button onClick={()=>setPage('home')}>首页</button>
-          <button onClick={()=>setPage('services')}>服务</button>
-          <button onClick={()=>setPage('maids')}>找阿姨</button>
-          <button onClick={()=>setPage('apply')}>阿姨入驻</button>
-          <button onClick={()=>setPage('admin')}>管理后台</button>
-        </nav>
-      </div>
-    </header>
-  );
-}
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
 
-function Home() {
-  return (
-    <section className="text-center py-20 bg-blue-700 text-white">
-      <h2 className="text-4xl font-bold mb-4">专业 · 安全 · 高效</h2>
-      <p className="text-xl">平台化家政服务系统 · 在线预约 · 实名认证 · 严格审核</p>
-    </section>
-  );
-}
-
-function Services() {
-  const services = ["家庭保洁","深度清洁","月嫂服务","育婴师","老人陪护","钟点工"];
-  return (
-    <div className="max-w-6xl mx-auto py-16 grid md:grid-cols-3 gap-6">
-      {services.map((s,i)=> (
-        <div key={i} className="bg-white p-6 rounded-2xl shadow">
-          <h3 className="text-xl font-semibold mb-2">{s}</h3>
-          <p>专业培训上岗 · 实名认证 · 可在线预约</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function Maids({ maids }) {
-  return (
-    <div className="max-w-6xl mx-auto py-16 grid md:grid-cols-3 gap-6">
-      {maids.length===0 && <p>暂无阿姨信息</p>}
-      {maids.map((m,i)=>(
-        <div key={i} className="bg-white p-6 rounded-2xl shadow">
-          <h3 className="text-xl font-bold">{m.name}</h3>
-          <p className="text-sm text-gray-600">电话：{m.phone}</p>
-          <p className="mt-2">{m.resume}</p>
-          <button className="mt-4 w-full bg-blue-600 text-white py-2 rounded">立即预约</button>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function Apply({ addMaid }) {
-  const [form, setForm] = useState({name:'',phone:'',resume:''});
-
-  const submit = e => {
-    e.preventDefault();
-    addMaid(form);
-    alert('提交成功，等待审核（示例版默认通过）');
-    setForm({name:'',phone:'',resume:''});
-  };
-
-  return (
-    <div className="max-w-xl mx-auto py-16">
-      <form onSubmit={submit} className="bg-white p-8 rounded-2xl shadow">
-        <h2 className="text-2xl font-bold mb-6">家政阿姨入驻申请</h2>
-        <input className="w-full p-2 border mb-4" placeholder="姓名" required
-          value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/>
-        <input className="w-full p-2 border mb-4" placeholder="电话" required
-          value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})}/>
-        <textarea className="w-full p-2 border mb-4" placeholder="个人简历" required
-          value={form.resume} onChange={e=>setForm({...form,resume:e.target.value})}/>
-        <button className="w-full bg-blue-700 text-white py-3 rounded">提交申请</button>
-      </form>
-    </div>
-  );
-}
-
-function Admin({ maids }) {
-  return (
-    <div className="max-w-5xl mx-auto py-16">
-      <h2 className="text-2xl font-bold mb-6">后台管理系统（示例版）</h2>
-      <table className="w-full bg-white shadow rounded">
-        <thead className="bg-gray-100">
-          <tr>
-            <th className="p-3 text-left">姓名</th>
-            <th className="p-3 text-left">电话</th>
-            <th className="p-3 text-left">简历</th>
-          </tr>
-        </thead>
-        <tbody>
-          {maids.map((m,i)=>(
-            <tr key={i} className="border-t">
-              <td className="p-3">{m.name}</td>
-              <td className="p-3">{m.phone}</td>
-              <td className="p-3">{m.resume}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-function App(){
-  const [page,setPage]=useState('home');
-  const [maids,setMaids]=useState([]);
-
-  const addMaid = maid => setMaids([...maids, maid]);
-
-  return (
-    <div>
-      <Navbar setPage={setPage}/>
-      {page==='home' && <Home/>}
-      {page==='services' && <Services/>}
-      {page==='maids' && <Maids maids={maids}/>}
-      {page==='apply' && <Apply addMaid={addMaid}/>}
-      {page==='admin' && <Admin maids={maids}/>}
-      <footer className="bg-gray-800 text-white text-center p-4 mt-20">
-        <div>© 2026 王渵家政清洁服务科技有限公司 · 平台型家政系统演示版</div>
-        <div className="mt-2">联系电话：023-53235615</div>
-        <div>微信号：Victory868e</div>
-      </footer>
-    </div>
-  );
-}
-
-ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
-</script>
-</body>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
